@@ -1,0 +1,64 @@
+# NavGuard: Menus & Collections
+# Partner org 256478487 · App ID 462720499713
+# Dev store: navguard-dev-test.myshopify.com
+# Replace application_url and redirect_urls with the public host after publish.
+
+name = "NavGuard: Menus & Collections"
+client_id = "feeacd6d7d02e73c0ae6db724123f9da"
+application_url = "https://example.com"
+embedded = true
+handle = "navguard"
+
+[access_scopes]
+# Zero Protected Customer Data. Collections, menus, and URL redirects only.
+scopes = "read_products,write_products,read_online_store_navigation,write_online_store_navigation"
+
+[auth]
+redirect_urls = [
+  "https://example.com/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = ["app/uninstalled"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = ["app/scopes_update"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/subscriptions_update"
+  topics = ["app_subscriptions/update"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/collections/create"
+  topics = ["collections/create"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/collections/update"
+  topics = ["collections/update"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/collections/delete"
+  topics = ["collections/delete"]
+
+  # Shopify Admin API 2026-10 does not publish menus/create|update|delete topics.
+  # Menu handlers remain in the app; the cron runner polls menus instead.
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/data_request"
+  compliance_topics = ["customers/data_request"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/redact"
+  compliance_topics = ["customers/redact"]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop/redact"
+  compliance_topics = ["shop/redact"]
+
+[build]
+automatically_update_urls_on_dev = true

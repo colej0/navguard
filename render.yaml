@@ -1,0 +1,42 @@
+# NavGuard on Render's free tier.
+# Render prompts for every sync: false value when this Blueprint is created.
+# After the service URL exists, set SHOPIFY_APP_URL to that origin and point
+# the Shopify Dev Dashboard app URL and /auth/callback at the same host.
+
+databases:
+  - name: navguard-db
+    plan: free
+    databaseName: navguard
+    user: navguard
+
+services:
+  - type: web
+    name: navguard
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /privacy
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: navguard-db
+          property: connectionString
+      - key: SHOPIFY_API_KEY
+        value: feeacd6d7d02e73c0ae6db724123f9da
+      - key: SCOPES
+        value: read_products,write_products,read_online_store_navigation,write_online_store_navigation
+      - key: BILLING_MODE
+        value: managed
+      - key: SHOPIFY_APP_HANDLE
+        value: navguard
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      - key: SHOPIFY_APP_URL
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
