@@ -1,0 +1,121 @@
+// NavGuard Prisma schema.
+// Local/dev/test: SQLite. Production: PostgreSQL.
+// Run `node scripts/prisma-provider.mjs` before generate/migrate so the
+// datasource provider matches DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id                String    @id @default(cuid())
+  shopDomain        String    @unique
+  plan              String    @default("FREE")
+  alertEmail        String?
+  alertWebhookUrl   String?
+  alertSettingsJson String    @default("{}")
+  installedAt       DateTime  @default(now())
+  uninstalledAt     DateTime?
+  lastSnapshotAt    DateTime?
+  lastMenuPollAt    DateTime?
+}
+
+model Snapshot {
+  id          String            @id @default(cuid())
+  shopDomain  String
+  trigger     String
+  label       String?
+  summaryJson String
+  createdAt   DateTime          @default(now())
+  resources   ResourceVersion[]
+
+  @@index([shopDomain, createdAt])
+}
+
+model ResourceVersion {
+  id           String   @id @default(cuid())
+  shopDomain   String
+  snapshotId   String
+  resourceType String
+  shopifyId    String
+  handle       String?
+  title        String?
+  contentHash  String
+  payloadJson  String
+  createdAt    DateTime @default(now())
+  snapshot     Snapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+
+  @@index([shopDomain, resourceType, shopifyId])
+  @@index([shopDomain, contentHash])
+  @@index([snapshotId])
+}
+
+model ChangeEvent {
+  id           String    @id @default(cuid())
+  shopDomain   String
+  resourceType String
+  shopifyId    String
+  title        String?
+  changeType   String
+  diffJson     String
+  severity     String
+  alertSentAt  DateTime?
+  snapshotId   String?
+  createdAt    DateTime  @default(now())
+
+  @@index([shopDomain, createdAt])
+}
+
+model RestoreLog {
+  id              String   @id @default(cuid())
+  shopDomain      String
+  resourceType    String
+  shopifyId       String
+  title           String?
+  snapshotId      String
+  preRestoreId    String?
+  status          String
+  detailJson      String
+  createdAt       DateTime @default(now())
+
+  @@index([shopDomain, createdAt])
+}
+
+model PendingWebhook {
+  id           String   @id @default(cuid())
+  shopDomain   String
+  resourceType String
+  shopifyId    String
+  topic        String
+  payloadJson  String
+  processAfter DateTime
+  createdAt    DateTime @default(now())
+
+  @@unique([shopDomain, resourceType, shopifyId])
+  @@index([processAfter])
+}

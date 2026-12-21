@@ -1,0 +1,60 @@
+.diff-added {
+  background: #e3f1df;
+  border-left: 3px solid #29845a;
+  padding: 8px 10px;
+  margin: 6px 0;
+}
+
+.diff-removed {
+  background: #fce8e8;
+  border-left: 3px solid #c5280c;
+  padding: 8px 10px;
+  margin: 6px 0;
+}
+
+.diff-changed {
+  background: #fff4d6;
+  border-left: 3px solid #b98900;
+  padding: 8px 10px;
+  margin: 6px 0;
+}
+
+.diff-path {
+  font-weight: 650;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.public-page {
+  font-family: Inter, system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  color: #202223;
+  line-height: 1.55;
+}
+
+.public-page h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.public-page h2 {
+  margin-top: 32px;
+}
+
+.public-page a {
+  color: #005bd3;
+}
+
+.muted {
+  color: #6d7175;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
