@@ -93,9 +93,23 @@ export default function Dashboard() {
       <s-banner tone={data.plan === "FREE" ? "warning" : "success"}>
         Current plan: {data.limits.name}.{" "}
         {data.plan === "FREE"
-          ? "Free keeps the latest snapshot and a visual diff preview. Upgrade to restore, automate, and alert."
+          ? "Free keeps the latest snapshot and a visual diff preview. Start a 7-day free trial of Guard to unlock 1-click restore, automatic snapshots, and deletion alerts."
           : "Automated snapshots, restore, and alerts are active."}
       </s-banner>
+
+      {data.plan === "FREE" && (
+        <s-banner tone="info" heading="Protect this store before something gets deleted">
+          <s-paragraph>
+            On the free plan, restore is locked and snapshots are manual only.
+            Guard adds automatic daily and real-time snapshots, 1-click restore,
+            and email alerts when a menu or collection is deleted. Paid plans
+            start with a 7-day free trial.
+          </s-paragraph>
+          <s-button href={data.pricingUrl} target="_top" variant="primary">
+            Start 7-day free trial
+          </s-button>
+        </s-banner>
+      )}
 
       <s-section heading="Storefront protection">
         <s-paragraph>
