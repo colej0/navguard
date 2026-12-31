@@ -53,7 +53,7 @@ export default function App() {
           </li>
         </ul>
         <p>
-          <a href="/privacy">Privacy Policy</a> · <a href="/support">Support</a>
+          <a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="/support">Support</a>
         </p>
       </div>
     </div>

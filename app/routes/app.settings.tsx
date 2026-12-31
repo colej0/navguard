@@ -1,3 +1,4 @@
+import { LegalLinks } from "../components/LegalLinks";
 import type {
   ActionFunctionArgs,
   HeadersFunction,
@@ -133,6 +134,9 @@ export default function SettingsPage() {
             </s-button>
           </s-stack>
         </Form>
+      </s-section>
+      <s-section heading="Legal">
+        <LegalLinks embedded />
       </s-section>
     </s-page>
   );

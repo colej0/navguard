@@ -1,3 +1,4 @@
+import { LegalLinks } from "../components/LegalLinks";
 import type { MetaFunction } from "react-router";
 import "../styles/navguard.css";
 
@@ -47,6 +48,7 @@ export default function SupportPage() {
       <p>
         No. See the <a href="/privacy">Privacy Policy</a>.
       </p>
+      <div style={{ marginTop: 24 }}><LegalLinks /></div>
     </main>
   );
 }

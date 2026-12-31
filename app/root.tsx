@@ -1,3 +1,4 @@
+import { LegalFooter } from "./components/LegalLinks";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
       </head>
       <body>
         <Outlet />
+        <LegalFooter />
         <ScrollRestoration />
         <Scripts />
       </body>
