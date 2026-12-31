@@ -106,7 +106,7 @@ export async function sendResendEmail(options: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM_EMAIL || "NavGuard <alerts@navguard.app>",
+      from: process.env.RESEND_FROM_EMAIL || "NavGuard <alerts@maildnscheck.com>",
       to: [options.to],
       subject: options.subject,
       text: options.text,

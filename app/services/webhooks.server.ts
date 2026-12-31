@@ -3,7 +3,6 @@ import { getPlanLimits } from "../lib/plans";
 import type { GraphqlClient, ResourceType } from "../lib/types";
 import { takeSnapshot } from "./snapshot.server";
 import {
-  ensureShop,
   markShopUninstalled,
   redactShop,
   shopPlan,
@@ -135,8 +134,9 @@ export async function processDueWebhooks(
 
   const shops = new Set(due.map((row) => row.shopDomain));
   for (const shopDomain of shops) {
-    const shop = await ensureShop(shopDomain);
-    if (shop.uninstalledAt) {
+    // Background processing must not mark an uninstalled or deleted shop as installed.
+    const shop = await prisma.shop.findUnique({ where: { shopDomain } });
+    if (!shop || shop.uninstalledAt) {
       await prisma.pendingWebhook.deleteMany({ where: { shopDomain } });
       continue;
     }
@@ -174,7 +174,15 @@ export async function handleResourceWebhook(options: {
       // Leave queued; caller/cron flushes. For delete events, snapshot now if admin present.
       const classified = classifyWebhookTopic(options.topic);
       if (classified.changeType === "DELETED") {
-        const shop = await ensureShop(options.shopDomain);
+        const shop = await prisma.shop.findUnique({
+          where: { shopDomain: options.shopDomain },
+        });
+        if (!shop || shop.uninstalledAt) {
+          await prisma.pendingWebhook.deleteMany({
+            where: { shopDomain: options.shopDomain },
+          });
+          return;
+        }
         const plan = shopPlan(shop.plan);
         if (getPlanLimits(plan).webhookSnapshots) {
           await takeSnapshot({

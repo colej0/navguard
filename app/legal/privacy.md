@@ -17,13 +17,12 @@ The App backs up a store's collections, navigation menus, and URL redirects. It 
 3. Data we collect
 
 3.1 From Shopify, through the permissions you approve:
-- Store information: shop domain, store name, and the store's contact email, which we use as the default address for alerts.
+- Store information: shop domain, store name, and the store's Shopify contact email. We send alert emails to the store's Shopify contact email.
 - Staff account information: when a staff member opens the App, Shopify may provide that person's name, email address, and account details as part of the login session. The App Store listing shows that the App can view store owner details (name, email address, phone number, and physical address).
 - Store content: snapshots of collections (title, handle, description, SEO fields, image URL, sort order, rules, and product IDs), menus (title, handle, and nested items), and URL redirects (path and target). This content normally does not include customer personal data, but it may include personal data if you put it there, such as a person's name in a description.
 - Access tokens that let the App call Shopify's Admin API for your store.
 
 3.2 From you, in the App:
-- An alert email address, if you change it.
 - Alert settings.
 - A Slack or custom webhook URL, if you add one (Guard Pro).
 
@@ -54,8 +53,8 @@ Where the GDPR or UK GDPR applies, we process personal data: to perform our cont
 7. How long we keep data
 
 - Snapshots: Free plan keeps the latest snapshot. Guard keeps 30 days of snapshots. Guard Pro keeps 365 days, with one exception: on Guard and Guard Pro, we always keep the latest snapshot, even if it is older than that period. Named checkpoints follow the same rules. We delete older snapshots when the App takes a new snapshot for your store, so an older snapshot can remain until then.
-- Change events and restore logs: we do not apply a fixed time limit to these records. We keep them while the App is installed and after you uninstall it, until we receive Shopify's shop redaction request.
-- When you uninstall: scheduled jobs stop and we delete your store's sessions, including access tokens. Your other store data remains until we receive Shopify's shop redaction request, which Shopify sends 48 hours after uninstall. When we receive it, we delete the store's snapshots and their contents, change events, restore logs, sessions, queued events, and store record. The App does not run a separate scheduled deletion that removes this data after a set number of days if the shop redaction request does not arrive.
+- Change events and restore logs: we keep these while the App is installed. After you uninstall, we keep them until we receive Shopify's shop redaction request or until the scheduled deletion described below.
+- When you uninstall: scheduled jobs stop and we delete your store's sessions, including access tokens. Your other store data remains until we receive Shopify's shop redaction request, which Shopify sends 48 hours after uninstall. When we receive it, we delete the store's snapshots and their contents, change events, restore logs, sessions, queued events, and store record. If this data is still stored more than 30 days after you uninstall, our daily scheduled job performs the same deletion. If you reinstall before then, the store is marked as installed and this scheduled deletion does not remove its data.
 - Support emails: kept up to [24] months after the last message, unless needed longer for a dispute.
 
 8. Security
@@ -66,7 +65,7 @@ We use encrypted HTTPS connections, verify that webhook requests come from Shopi
 
 Depending on where you live, you may have the right to access, correct, delete, or receive a copy of your personal data, to object to or restrict processing, and to withdraw consent. To make a request, email linewire@mail.grokbot.com with your shop domain. We will respond within the time the applicable law requires, and in any case within 30 days, or tell you why we need more time. We may need to verify your identity through your Shopify store. You will not be discriminated against for exercising privacy rights. If you are in the EEA or UK, you may also complain to your local data protection authority.
 
-Store customers: the App does not hold customer records. If a customer asks a store for their data or asks for deletion, Shopify forwards that request to the App, and we check for and handle any matching data. Customers should contact the store where they shopped.
+Store customers: the App does not store customer personal data, so when Shopify forwards a customer data request or a customer deletion request, we acknowledge the webhook request and there is nothing to return or delete. Customers should contact the store where they shopped.
 
 California and other US states: we do not sell or share personal data as those terms are defined under California law, and we do not use sensitive personal information for purposes that require a right to limit. State privacy laws differ in who they cover and what rights they give. We will honor verified requests as described above regardless of where you live.
 

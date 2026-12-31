@@ -4,7 +4,7 @@ import { verifyCronSignature } from "../lib/hmac";
 import { unauthenticated } from "../shopify.server";
 import { takeSnapshot } from "./snapshot.server";
 import { processDueWebhooks } from "./webhooks.server";
-import { shopPlan } from "./shop.server";
+import { purgeUninstalledShops, shopPlan } from "./shop.server";
 import type { GraphqlClient } from "../lib/types";
 
 export function assertCronRequest(request: Request) {
@@ -115,5 +115,20 @@ export async function runMenuPoll() {
     }
   }
 
+  return results;
+}
+
+export async function runDailyCron() {
+  let purgeError: unknown;
+  let purgeFailed = false;
+  try {
+    await purgeUninstalledShops();
+  } catch (error) {
+    purgeFailed = true;
+    purgeError = error;
+    console.error("[navguard] uninstalled shop purge failed", error);
+  }
+  const results = await runDailySnapshots();
+  if (purgeFailed) throw purgeError;
   return results;
 }

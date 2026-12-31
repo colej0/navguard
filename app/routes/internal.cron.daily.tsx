@@ -1,5 +1,5 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { assertCronRequest, runDailySnapshots } from "../services/cron.server";
+import { assertCronRequest, runDailyCron } from "../services/cron.server";
 
 async function run(request: Request) {
   try {
@@ -8,7 +8,7 @@ async function run(request: Request) {
     if (error instanceof Response) return error;
     throw error;
   }
-  const results = await runDailySnapshots();
+  const results = await runDailyCron();
   return Response.json({ ok: true, results });
 }
 
