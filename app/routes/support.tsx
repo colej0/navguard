@@ -4,7 +4,7 @@ import "../styles/navguard.css";
 export const meta: MetaFunction = () => [{ title: "Support & FAQ · NavGuard" }];
 
 export default function SupportPage() {
-  const supportEmail = process.env.SUPPORT_EMAIL || "support@navguard.app";
+  const supportEmail = process.env.SUPPORT_EMAIL || "linewire@mail.grokbot.com";
 
   return (
     <main className="public-page">

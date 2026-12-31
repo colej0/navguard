@@ -8,12 +8,12 @@ export const meta: MetaFunction = () => [
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   void request;
   return {
-    supportEmail: process.env.SUPPORT_EMAIL || "support@navguard.app",
+    supportEmail: process.env.SUPPORT_EMAIL || "linewire@mail.grokbot.com",
   };
 };
 
 export default function PrivacyPage() {
-  const supportEmail = process.env.SUPPORT_EMAIL || "support@navguard.app";
+  const supportEmail = process.env.SUPPORT_EMAIL || "linewire@mail.grokbot.com";
 
   return (
     <main className="public-page">
